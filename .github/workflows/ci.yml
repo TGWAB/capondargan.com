@@ -133,3 +133,15 @@ jobs:
           grep -q "autoplay=(self)" _headers
           grep -q '/assets/videos/hero.mp4' index.html
           echo "hero-video: OK"
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+
+      # The visitor counter stops, with everything else green, if its host drops out of
+      # the policy in _headers. Last, because it puts node_modules in the checkout.
+      - name: Every page works under the policy
+        run: |
+          npm install --no-save --ignore-scripts playwright@1.66.1
+          npx playwright install --with-deps chromium
+          node scripts/policy-check.mjs .
