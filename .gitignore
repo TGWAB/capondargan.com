@@ -3,3 +3,4 @@
 .dev.vars*
 .env*
 _site/
+node_modules/
